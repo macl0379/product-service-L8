@@ -16,21 +16,21 @@ pub fn fetch_categories(_settings: &Settings) -> Vec<Category> {
             name: "Laptops".to_string(),
             slug: "laptops".to_string(),
             isActive: true,
-            parentCategoryId: 001,
+            parentCategoryId: Some(001),
         },
         Category {
             id: 003,
             name: "Desktops".to_string(),
             slug: "desktops".to_string(),
             isActive: true,
-            parentCategoryId: 001,
+            parentCategoryId: Some(001),
         },
         Category {
             id: 004,
             name: "Monitors".to_string(),
             slug: "monitors".to_string(),
             isActive: true,
-            parentCategoryId: 001,
+            parentCategoryId: Some(001),
         },
         Category {
             id: 005,
@@ -44,21 +44,21 @@ pub fn fetch_categories(_settings: &Settings) -> Vec<Category> {
             name: "Smart Phones".to_string(),
             slug: "".to_string(),
             isActive: true,
-            parentCategoryId: 005,
+            parentCategoryId: Some(005),
         },
         Category {
             id: 007,
             name: "Chargers".to_string(),
             slug: "chargets".to_string(),
             isActive: true,
-            parentCategoryId: 005,
+            parentCategoryId: Some(005),
         },
         Category {
             id: 008,
             name: "Cases".to_string(),
             slug: "cases".to_string(),
             isActive: true,
-            parentCategoryId: 005,
+            parentCategoryId: Some(005),
         },
         Category {
             id: 009,
@@ -72,21 +72,21 @@ pub fn fetch_categories(_settings: &Settings) -> Vec<Category> {
             name: "Headphones".to_string(),
             slug: "headphones".to_string(),
             isActive: true,
-            parentCategoryId: 009,
+            parentCategoryId: Some(009),
         },
         Category {
             id: 011,
             name: "Speakers".to_string(),
             slug: "speakers".to_string(),
             isActive: true,
-            parentCategoryId: 009,
+            parentCategoryId: Some(009),
         },
         Category {
             id: 012,
             name: "Earbuds".to_string(),
             slug: "earbuds".to_string(),
             isActive: true,
-            parentCategoryId: 009,
+            parentCategoryId: Some(009),
         },
     ]
 }
@@ -106,7 +106,7 @@ pub fn fetch_products(_settings: &Settings) -> Vec<Product> {
             isActive: true,
             createdAt: "2026-12-10T00:00:00Z".to_string(),
             stockQuantity: 15,
-            image: "/products/lap-001.jpg".to_string(),
+            image: "",
         },
         Product {
             id: 2,
@@ -120,7 +120,7 @@ pub fn fetch_products(_settings: &Settings) -> Vec<Product> {
             isActive: true,
             createdAt: "2026-12-10T00:00:00Z".to_string(),
             stockQuantity: 12,
-            image: "/products/lap-002.jpg".to_string(),
+            image: "",
         },
         Product {
             id: 3,
@@ -134,7 +134,7 @@ pub fn fetch_products(_settings: &Settings) -> Vec<Product> {
             isActive: true,
             createdAt: "2026-12-10T00:00:00Z".to_string(),
             stockQuantity: 8,
-            image: "/products/lap-003.jpg".to_string(),
+            image: "",
         },
         Product {
             id: 4,
@@ -148,7 +148,7 @@ pub fn fetch_products(_settings: &Settings) -> Vec<Product> {
             isActive: true,
             createdAt: "2026-12-10T00:00:00Z".to_string(),
             stockQuantity: 6,
-            image: "/products/lap-004.jpg".to_string(),
+            image: "",
         },
         Product {
             id: 5,
@@ -162,7 +162,7 @@ pub fn fetch_products(_settings: &Settings) -> Vec<Product> {
             isActive: true,
             createdAt: "2026-12-10T00:00:00Z".to_string(),
             stockQuantity: 4,
-            image: "/products/lap-005.jpg".to_string(),
+            image: "",
         },
         Product {
             id: 6,
@@ -176,7 +176,7 @@ pub fn fetch_products(_settings: &Settings) -> Vec<Product> {
             isActive: true,
             createdAt: "2026-12-10T00:00:00Z".to_string(),
             stockQuantity: 0,
-            image: "/products/lap-006.jpg".to_string(),
+            image: "",
         },
 
         // Desktops (categoryId: 1, subCategoryId: 3)
@@ -192,7 +192,7 @@ pub fn fetch_products(_settings: &Settings) -> Vec<Product> {
             isActive: true,
             createdAt: "2026-12-10T00:00:00Z".to_string(),
             stockQuantity: 9,
-            image: "/products/des-001.jpg".to_string(),
+            image: "",
         },
         Product {
             id: 8,
@@ -206,7 +206,7 @@ pub fn fetch_products(_settings: &Settings) -> Vec<Product> {
             isActive: true,
             createdAt: "2026-12-10T00:00:00Z".to_string(),
             stockQuantity: 7,
-            image: "/products/des-002.jpg".to_string(),
+            image: "",
         },
         Product {
             id: 9,
@@ -220,7 +220,7 @@ pub fn fetch_products(_settings: &Settings) -> Vec<Product> {
             isActive: true,
             createdAt: "2026-12-10T00:00:00Z".to_string(),
             stockQuantity: 14,
-            image: "/products/des-003.jpg".to_string(),
+            image: "",
         },
         Product {
             id: 10,
@@ -234,7 +234,7 @@ pub fn fetch_products(_settings: &Settings) -> Vec<Product> {
             isActive: true,
             createdAt: "2026-12-10T00:00:00Z".to_string(),
             stockQuantity: 5,
-            image: "/products/des-004.jpg".to_string(),
+            image: "",
         },
         Product {
             id: 11,
@@ -248,7 +248,7 @@ pub fn fetch_products(_settings: &Settings) -> Vec<Product> {
             isActive: true,
             createdAt: "2026-12-10T00:00:00Z".to_string(),
             stockQuantity: 3,
-            image: "/products/des-005.jpg".to_string(),
+            image: "",
         },
         Product {
             id: 12,
@@ -262,7 +262,7 @@ pub fn fetch_products(_settings: &Settings) -> Vec<Product> {
             isActive: true,
             createdAt: "2026-12-10T00:00:00Z".to_string(),
             stockQuantity: 0,
-            image: "/products/des-006.jpg".to_string(),
+            image: "",
         },
 
         // Monitors (categoryId: 1, subCategoryId: 4)
@@ -278,21 +278,22 @@ pub fn fetch_products(_settings: &Settings) -> Vec<Product> {
             isActive: true,
             createdAt: "2026-12-10T00:00:00Z".to_string(),
             stockQuantity: 22,
-            image: "/products/mon-001.jpg".to_string(),
+            image: "",
         },
+        
         Product {
             id: 14,
             sku: "MON-002".to_string(),
             name: "27-Inch QHD Monitor".to_string(),
             brand: "LG".to_string(),
             price_cents: 29999.0,
-            description: "27-inch QHD display with an IPS panel for detailed images and productivity.".to_string(),
+            description: "27-inch QHD display with an IPS panel for detailed images ".to_string(),
             categoryId: 1,
             subCategoryId: 4,
             isActive: true,
             createdAt: "2026-12-10T00:00:00Z".to_string(),
             stockQuantity: 11,
-            image: "/products/mon-002.jpg".to_string(),
+            image: "",
         },
         Product {
             id: 15,
@@ -306,7 +307,7 @@ pub fn fetch_products(_settings: &Settings) -> Vec<Product> {
             isActive: true,
             createdAt: "2026-12-10T00:00:00Z".to_string(),
             stockQuantity: 7,
-            image: "/products/mon-003.jpg".to_string(),
+            image: "",
         },
         Product {
             id: 16,
@@ -320,7 +321,7 @@ pub fn fetch_products(_settings: &Settings) -> Vec<Product> {
             isActive: true,
             createdAt: "2026-12-10T00:00:00Z".to_string(),
             stockQuantity: 9,
-            image: "/products/mon-004.jpg".to_string(),
+            image: "",
         },
         Product {
             id: 17,
@@ -334,7 +335,7 @@ pub fn fetch_products(_settings: &Settings) -> Vec<Product> {
             isActive: true,
             createdAt: "2026-12-10T00:00:00Z".to_string(),
             stockQuantity: 5,
-            image: "/products/mon-005.jpg".to_string(),
+            image: "",
         },
         Product {
             id: 18,
@@ -348,7 +349,7 @@ pub fn fetch_products(_settings: &Settings) -> Vec<Product> {
             isActive: true,
             createdAt: "2026-12-10T00:00:00Z".to_string(),
             stockQuantity: 0,
-            image: "/products/mon-006.jpg".to_string(),
+            image: "",
         },
 
         // Smart Phones (categoryId: 5, subCategoryId: 6)
@@ -364,7 +365,7 @@ pub fn fetch_products(_settings: &Settings) -> Vec<Product> {
             isActive: true,
             createdAt: "2026-12-10T00:00:00Z".to_string(),
             stockQuantity: 10,
-            image: "/products/phn-001.jpg".to_string(),
+            image: "",
         },
         Product {
             id: 20,
@@ -378,7 +379,7 @@ pub fn fetch_products(_settings: &Settings) -> Vec<Product> {
             isActive: true,
             createdAt: "2026-12-10T00:00:00Z".to_string(),
             stockQuantity: 8,
-            image: "/products/phn-002.jpg".to_string(),
+            image: "",
         },
         Product {
             id: 21,
@@ -392,7 +393,7 @@ pub fn fetch_products(_settings: &Settings) -> Vec<Product> {
             isActive: true,
             createdAt: "2026-12-10T00:00:00Z".to_string(),
             stockQuantity: 12,
-            image: "/products/phn-003.jpg".to_string(),
+            image: "",
         },
         Product {
             id: 22,
@@ -406,7 +407,7 @@ pub fn fetch_products(_settings: &Settings) -> Vec<Product> {
             isActive: true,
             createdAt: "2026-12-10T00:00:00Z".to_string(),
             stockQuantity: 16,
-            image: "/products/phn-004.jpg".to_string(),
+            image: "",
         },
         Product {
             id: 23,
@@ -420,7 +421,7 @@ pub fn fetch_products(_settings: &Settings) -> Vec<Product> {
             isActive: true,
             createdAt: "2026-12-10T00:00:00Z".to_string(),
             stockQuantity: 6,
-            image: "/products/phn-005.jpg".to_string(),
+            image: "",
         },
         Product {
             id: 24,
@@ -434,7 +435,7 @@ pub fn fetch_products(_settings: &Settings) -> Vec<Product> {
             isActive: true,
             createdAt: "2026-12-10T00:00:00Z".to_string(),
             stockQuantity: 0,
-            image: "/products/phn-006.jpg".to_string(),
+            image: "",
         },
 
         // Chargers (categoryId: 5, subCategoryId: 7)
@@ -450,7 +451,7 @@ pub fn fetch_products(_settings: &Settings) -> Vec<Product> {
             isActive: true,
             createdAt: "2026-12-10T00:00:00Z".to_string(),
             stockQuantity: 35,
-            image: "/products/chg-001.jpg".to_string(),
+            image: "",
         },
         Product {
             id: 26,
@@ -464,7 +465,7 @@ pub fn fetch_products(_settings: &Settings) -> Vec<Product> {
             isActive: true,
             createdAt: "2026-12-10T00:00:00Z".to_string(),
             stockQuantity: 24,
-            image: "/products/chg-002.jpg".to_string(),
+            image: "",
         },
         Product {
             id: 27,
@@ -478,7 +479,7 @@ pub fn fetch_products(_settings: &Settings) -> Vec<Product> {
             isActive: true,
             createdAt: "2026-12-10T00:00:00Z".to_string(),
             stockQuantity: 28,
-            image: "/products/chg-003.jpg".to_string(),
+            image: "",
         },
         Product {
             id: 28,
@@ -492,7 +493,7 @@ pub fn fetch_products(_settings: &Settings) -> Vec<Product> {
             isActive: true,
             createdAt: "2026-12-10T00:00:00Z".to_string(),
             stockQuantity: 18,
-            image: "/products/chg-004.jpg".to_string(),
+            image: "",
         },
         Product {
             id: 29,
@@ -506,7 +507,7 @@ pub fn fetch_products(_settings: &Settings) -> Vec<Product> {
             isActive: true,
             createdAt: "2026-12-10T00:00:00Z".to_string(),
             stockQuantity: 0,
-            image: "/products/chg-005.jpg".to_string(),
+            image: "",
         },
 
         // Cases (categoryId: 5, subCategoryId: 8)
@@ -522,7 +523,7 @@ pub fn fetch_products(_settings: &Settings) -> Vec<Product> {
             isActive: true,
             createdAt: "2026-12-10T00:00:00Z".to_string(),
             stockQuantity: 30,
-            image: "/products/cas-001.jpg".to_string(),
+            image: "",
         },
         Product {
             id: 31,
@@ -536,7 +537,7 @@ pub fn fetch_products(_settings: &Settings) -> Vec<Product> {
             isActive: true,
             createdAt: "2026-12-10T00:00:00Z".to_string(),
             stockQuantity: 19,
-            image: "/products/cas-002.jpg".to_string(),
+            image: "",
         },
         Product {
             id: 32,
@@ -550,7 +551,7 @@ pub fn fetch_products(_settings: &Settings) -> Vec<Product> {
             isActive: true,
             createdAt: "2026-12-10T00:00:00Z".to_string(),
             stockQuantity: 25,
-            image: "/products/cas-003.jpg".to_string(),
+            image: "",
         },
         Product {
             id: 33,
@@ -564,7 +565,7 @@ pub fn fetch_products(_settings: &Settings) -> Vec<Product> {
             isActive: true,
             createdAt: "2026-12-10T00:00:00Z".to_string(),
             stockQuantity: 20,
-            image: "/products/cas-004.jpg".to_string(),
+            image: "",
         },
         Product {
             id: 34,
@@ -578,7 +579,7 @@ pub fn fetch_products(_settings: &Settings) -> Vec<Product> {
             isActive: true,
             createdAt: "2026-12-10T00:00:00Z".to_string(),
             stockQuantity: 0,
-            image: "/products/cas-005.jpg".to_string(),
+            image: "",
         },
 
         // Headphones (categoryId: 9, subCategoryId: 10)
@@ -594,7 +595,7 @@ pub fn fetch_products(_settings: &Settings) -> Vec<Product> {
             isActive: true,
             createdAt: "2026-12-10T00:00:00Z".to_string(),
             stockQuantity: 8,
-            image: "/products/hdp-001.jpg".to_string(),
+            image: "",
         },
         Product {
             id: 36,
@@ -608,7 +609,7 @@ pub fn fetch_products(_settings: &Settings) -> Vec<Product> {
             isActive: true,
             createdAt: "2026-12-10T00:00:00Z".to_string(),
             stockQuantity: 9,
-            image: "/products/hdp-002.jpg".to_string(),
+            image: "",
         },
         Product {
             id: 37,
@@ -622,7 +623,7 @@ pub fn fetch_products(_settings: &Settings) -> Vec<Product> {
             isActive: true,
             createdAt: "2026-12-10T00:00:00Z".to_string(),
             stockQuantity: 12,
-            image: "/products/hdp-003.jpg".to_string(),
+            image: "",
         },
         Product {
             id: 38,
@@ -636,7 +637,7 @@ pub fn fetch_products(_settings: &Settings) -> Vec<Product> {
             isActive: true,
             createdAt: "2026-12-10T00:00:00Z".to_string(),
             stockQuantity: 17,
-            image: "/products/hdp-004.jpg".to_string(),
+            image: "",
         },
         Product {
             id: 39,
@@ -650,7 +651,7 @@ pub fn fetch_products(_settings: &Settings) -> Vec<Product> {
             isActive: true,
             createdAt: "2026-12-10T00:00:00Z".to_string(),
             stockQuantity: 5,
-            image: "/products/hdp-005.jpg".to_string(),
+            image: "",
         },
         Product {
             id: 40,
@@ -664,7 +665,7 @@ pub fn fetch_products(_settings: &Settings) -> Vec<Product> {
             isActive: true,
             createdAt: "2026-12-10T00:00:00Z".to_string(),
             stockQuantity: 0,
-            image: "/products/hdp-006.jpg".to_string(),
+            image: "",
         },
 
         // Speakers (categoryId: 9, subCategoryId: 11)
@@ -680,7 +681,7 @@ pub fn fetch_products(_settings: &Settings) -> Vec<Product> {
             isActive: true,
             createdAt: "2026-12-10T00:00:00Z".to_string(),
             stockQuantity: 21,
-            image: "/products/spk-001.jpg".to_string(),
+            image: "",
         },
         Product {
             id: 42,
@@ -694,7 +695,7 @@ pub fn fetch_products(_settings: &Settings) -> Vec<Product> {
             isActive: true,
             createdAt: "2026-12-10T00:00:00Z".to_string(),
             stockQuantity: 10,
-            image: "/products/spk-002.jpg".to_string(),
+            image: "",
         },
         Product {
             id: 43,
@@ -708,7 +709,7 @@ pub fn fetch_products(_settings: &Settings) -> Vec<Product> {
             isActive: true,
             createdAt: "2026-12-10T00:00:00Z".to_string(),
             stockQuantity: 8,
-            image: "/products/spk-003.jpg".to_string(),
+            image: "",
         },
         Product {
             id: 44,
@@ -722,7 +723,7 @@ pub fn fetch_products(_settings: &Settings) -> Vec<Product> {
             isActive: true,
             createdAt: "2026-12-10T00:00:00Z".to_string(),
             stockQuantity: 6,
-            image: "/products/spk-004.jpg".to_string(),
+            image: "",
         },
         Product {
             id: 45,
@@ -736,7 +737,7 @@ pub fn fetch_products(_settings: &Settings) -> Vec<Product> {
             isActive: true,
             createdAt: "2026-12-10T00:00:00Z".to_string(),
             stockQuantity: 0,
-            image: "/products/spk-005.jpg".to_string(),
+            image: "",
         },
 
         // Earbuds (categoryId: 9, subCategoryId: 12)
@@ -752,7 +753,7 @@ pub fn fetch_products(_settings: &Settings) -> Vec<Product> {
             isActive: true,
             createdAt: "2026-12-10T00:00:00Z".to_string(),
             stockQuantity: 13,
-            image: "/products/ebd-001.jpg".to_string(),
+            image: "",
         },
         Product {
             id: 47,
@@ -766,7 +767,7 @@ pub fn fetch_products(_settings: &Settings) -> Vec<Product> {
             isActive: true,
             createdAt: "2026-12-10T00:00:00Z".to_string(),
             stockQuantity: 15,
-            image: "/products/ebd-002.jpg".to_string(),
+            image: "",
         },
         Product {
             id: 48,
@@ -780,7 +781,7 @@ pub fn fetch_products(_settings: &Settings) -> Vec<Product> {
             isActive: true,
             createdAt: "2026-12-10T00:00:00Z".to_string(),
             stockQuantity: 7,
-            image: "/products/ebd-003.jpg".to_string(),
+            image: "",
         },
         Product {
             id: 49,
@@ -794,7 +795,7 @@ pub fn fetch_products(_settings: &Settings) -> Vec<Product> {
             isActive: true,
             createdAt: "2026-12-10T00:00:00Z".to_string(),
             stockQuantity: 11,
-            image: "/products/ebd-004.jpg".to_string(),
+            image: "",
         },
         Product {
             id: 50,
@@ -808,7 +809,7 @@ pub fn fetch_products(_settings: &Settings) -> Vec<Product> {
             isActive: true,
             createdAt: "2026-12-10T00:00:00Z".to_string(),
             stockQuantity: 0,
-            image: "/products/ebd-005.jpg".to_string(),
+            image: "",
         }
     ]
 }

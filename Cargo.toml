@@ -25,3 +25,4 @@ anyhow = "1.0.86"
 wasmtime = { git = "https://github.com/bytecodealliance/wasmtime", branch = "release-15.0.0", features = ["component-model"] }
 wasmtime-wasi = { git = "https://github.com/bytecodealliance/wasmtime", branch = "release-15.0.0" }
 ctor = "0.2.8"
+mongodb = "3.10.2"
