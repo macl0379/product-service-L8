@@ -1,39 +1,54 @@
-use actix_web::{error, web, Error, HttpResponse};
+// ChatGPT was used to handle new product keys and validation 
+
+use actix_web::{web, HttpResponse};
+
 use crate::model::Product;
 use crate::startup::AppState;
-use futures_util::StreamExt;
-use crate::localwasmtime::validate_product;
+use super::add::validate_product;
 
 pub async fn update_product(
     data: web::Data<AppState>,
-    mut payload: web::Payload,
-) -> Result<HttpResponse, Error> {
-    let mut products = data.products.lock().unwrap();
+    body: web::Json<Product>,
+) -> HttpResponse {
 
-    // payload is a stream of Bytes objects
-    let mut body = web::BytesMut::new();
-    while let Some(chunk) = payload.next().await {
-        let chunk = chunk?;
-        // limit max size of in-memory payload
-        if (body.len() + chunk.len()) > data.settings.max_size {
-            return Err(error::ErrorBadRequest("overflow"));
+    let mut product = body.into_inner();
+
+    // Validate updated product information
+    {
+        let categories = data.categories.lock().unwrap();
+
+        if let Err(message) = validate_product(&product, &categories) {
+            return HttpResponse::BadRequest().body(message);
         }
-        body.extend_from_slice(&chunk);
     }
 
-    // body is loaded, now we can deserialize serde-json
-    let product = serde_json::from_slice::<Product>(&body)?;
-    
-    match validate_product(&data.settings, &product) {
-        Ok(validated_product) => {
-            // replace product with same id
-            let index = products.iter().position(|p| p.id == product.id).unwrap();
-            products[index] = validated_product.clone();
+    let mut products = data.products.lock().unwrap();
 
-            Ok(HttpResponse::Ok().json(validated_product))
+    // Find the existing product
+    let index = match products.iter().position(|p| p.id == product.id) {
+        Some(index) => index,
+        None => {
+            return HttpResponse::NotFound()
+                .body("Product not found");
         }
-        Err(e) => {
-            Ok(HttpResponse::BadRequest().body(e.to_string()))
-        }
-    }  
+    };
+
+    // Ensure the SKU is not assigned to another product
+    if products.iter().any(|p| {
+        p.id != product.id
+            && p.sku.trim().eq_ignore_ascii_case(product.sku.trim())
+    }) {
+        return HttpResponse::Conflict().body("SKU already exists");
+    }
+
+    // Preserve the original creation timestamp
+    product.created_at = products[index].created_at.clone();
+
+    // Preserve inventory managed by the inventory endpoint
+    product.stock_quantity = products[index].stock_quantity;
+
+    // Replace the existing product
+    products[index] = product.clone();
+
+    HttpResponse::Ok().json(product)
 }
