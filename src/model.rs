@@ -1,13 +1,32 @@
 use serde::{Deserialize, Serialize};
 use crate::localwasmtime::WasmProduct;
 
+// alterations made with guidance from copilot and chatgpt
+
 #[derive(Serialize, Deserialize, Clone)]
 pub struct Product {
     pub id: i32,
+    pub sku: String,
     pub name: String,
-    pub price: f32,
+    pub brand: String,
+    pub price_cents: f32,
     pub description: String,
-    pub image: String,
+    pub categoryId: i32,
+    pub subCategoryId: i32,
+    pub isActive: bool,
+    pub createdAt
+    pub stockQuantity: i32,
+    pub image: String
+}
+
+#[derive(Serialize, Deserialize, Clone)]
+#[serde(rename_all = "camelCase")]
+pub struct Category {
+    pub id: i32,
+    pub name: String,
+    pub slug: String,
+    pub isActive: bool,
+    pub parentCategoryId: Option<i32>,
 }
 
 #[derive(Deserialize)]
