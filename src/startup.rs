@@ -26,8 +26,11 @@ pub async fn run(mut settings: Settings) -> Result<Server, std::io::Error> {
     let client = Client::with_uri_str(uri).await
         .map_err(|_| Error::other("MongoDB configuration failed"))?;
     let db = client.database(&db_name);
-    db.run_command(doc! {"ping": 1}).await
-        .map_err(|_| Error::other("MongoDB ping failed"))?;
+        db.run_command(doc! {"ping": 1}).await
+        .map_err(|err| {
+            eprintln!("MongoDB ping failed: {}", err);
+            Error::other("MongoDB ping failed")
+        })?;
     let products = db.collection::<Document>(&collection_name);
 
     // Fail rather than silently create duplicate IDs or replace an old schema.
