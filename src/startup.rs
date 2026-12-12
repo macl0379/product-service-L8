@@ -5,17 +5,45 @@ use actix_web::middleware::Logger;
 use actix_web::{middleware, web, App, HttpServer};
 
 use std::sync::Mutex;
+use mongodb::{Client, Collection, Database, bson::{doc, Document, to_document, from_document}};
+use std::io::{Error, ErrorKind};
 
 use crate::configuration::Settings;
 use crate::routes::*;
 use crate::model::{Product, Category};
 use crate::data::{fetch_products, fetch_categories};
 
-pub fn run(mut settings: Settings) -> Result<Server, std::io::Error> {
+pub async fn run(mut settings: Settings) -> Result<Server, std::io::Error> {
 
     // Load initial product and category data
-    let products = fetch_products(&settings);
+    let seeds = fetch_products(&settings);
     let categories = fetch_categories(&settings);
+    let uri = std::env::var("MONGO_URI")
+        .map_err(|_| Error::new(ErrorKind::InvalidInput, "MONGO_URI is not configured"))?;
+    let db_name = std::env::var("MONGO_DATABASE").unwrap_or_else(|_| "bestbuy".into());
+    let collection_name = std::env::var("MONGO_PRODUCTS_COLLECTION")
+        .unwrap_or_else(|_| "products".into());
+    let client = Client::with_uri_str(uri).await
+        .map_err(|_| Error::other("MongoDB configuration failed"))?;
+    let db = client.database(&db_name);
+    db.run_command(doc! {"ping": 1}).await
+        .map_err(|_| Error::other("MongoDB ping failed"))?;
+    let products = db.collection::<Document>(&collection_name);
+
+    // Fail rather than silently create duplicate IDs or replace an old schema.
+    for seed in seeds {
+        if let Some(existing) = products.find_one(doc! {"id": seed.id}).await
+            .map_err(|_| Error::other("Catalogue lookup failed"))? {
+            if existing.get_i32("_id").ok() != Some(seed.id)
+                || from_document::<Product>(existing).is_err() {
+                return Err(Error::other("Existing catalogue schema incompatible: check integer _id, id and snake_case fields"));
+            }
+        }
+        let record = to_document(&seed).map_err(|_| Error::other("Invalid product seed"))?;
+        products.update_one(doc! {"_id": seed.id, "id": seed.id},
+            doc! {"$setOnInsert": record}).upsert(true).await
+            .map_err(|_| Error::other("Catalogue seed failed"))?;
+    }
 
     // Configure the TCP listener
     let listener = settings.get_tcp_listener()?;
@@ -25,7 +53,8 @@ pub fn run(mut settings: Settings) -> Result<Server, std::io::Error> {
 
     // Initialize shared application state
     let product_state = web::Data::new(AppState {
-        products: Mutex::new(products.to_vec()),
+        db,
+        products,
         categories: Mutex::new(categories),
         settings,
     });
@@ -47,6 +76,7 @@ pub fn run(mut settings: Settings) -> Result<Server, std::io::Error> {
             // Health routes
             .route("/health", web::get().to(health))
             .route("/health", web::head().to(health))
+            .route("/ready", web::get().to(ready))
 
             // Product routes
             .route("/products", web::get().to(get_products))
@@ -66,6 +96,10 @@ pub fn run(mut settings: Settings) -> Result<Server, std::io::Error> {
                 "/products/{product_id}/inventory",
                 web::patch().to(update_inventory),
             )
+
+            // Internal routes: do not expose through the storefront/admin nginx proxies.
+            .route("/internal/inventory/{product_id}/reserve", web::post().to(reserve_inventory))
+            .route("/internal/inventory/{product_id}/release", web::post().to(release_inventory))
 
             // Category routes
             .route("/categories", web::get().to(get_categories))
@@ -101,7 +135,8 @@ pub fn run(mut settings: Settings) -> Result<Server, std::io::Error> {
 
 // Shared application state
 pub struct AppState {
-    pub products: Mutex<Vec<Product>>,
+    pub db: Database,
+    pub products: Collection<Document>,
     pub categories: Mutex<Vec<Category>>,
     pub settings: Settings,
 }

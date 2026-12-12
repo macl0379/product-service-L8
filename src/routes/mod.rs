@@ -1,16 +1,11 @@
-mod add;
-mod delete;
-mod get;
-mod update;
+// Product CRUD is now database-backed. Keep AI, health and categories unchanged.
+mod catalogue;
 mod health;
 mod ai;
 mod inventory;
 mod categories;
 
-pub use add::*;
-pub use delete::*;
-pub use get::*;
-pub use update::*;
+pub use catalogue::*;
 pub use health::*;
 pub use ai::*;
 pub use inventory::*;
